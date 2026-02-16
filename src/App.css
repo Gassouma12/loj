@@ -1,0 +1,537 @@
+/* ============================================
+   Click the Moments - Romantic Web App Styles
+   ============================================ */
+
+/* CSS Variables - Dark Romantic Palette */
+:root {
+  --pink-soft: #ffd6e0;
+  --pink-medium: #ffb3c6;
+  --pink-deep: #ff8fab;
+  --pink-glow: rgba(255, 143, 171, 0.6);
+  --bg-dark: #1a1215;
+  --bg-dark-lighter: #2d1f2f;
+  --text-light: #f5e6e8;
+  --text-muted: #b39a9d;
+  --shadow-soft: rgba(0, 0, 0, 0.3);
+  --shadow-medium: rgba(0, 0, 0, 0.5);
+}
+
+/* Reset and Base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Pixelify Sans', sans-serif;
+  background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-dark-lighter) 50%, #2a1a2e 100%);
+  min-height: 100vh;
+  overflow: hidden;
+  color: var(--text-light);
+}
+
+html {
+  font-family: 'Pixelify Sans', sans-serif !important;
+}
+
+
+/* ============================================
+   App Container
+   ============================================ */
+.app {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* ============================================
+   Falling Hearts Background
+   ============================================ */
+.falling-hearts-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.falling-heart {
+  position: absolute;
+  top: -50px;
+  color: var(--pink-medium);
+  filter: blur(1px);
+  animation: fallDown linear infinite;
+}
+
+@keyframes fallDown {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+
+  5% {
+    opacity: var(--heart-opacity, 0.05);
+  }
+
+  95% {
+    opacity: var(--heart-opacity, 0.05);
+  }
+
+  100% {
+    transform: translateY(110vh) translateX(30px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* ============================================
+   Memory Counter
+   ============================================ */
+.memory-counter {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: rgba(45, 31, 47, 0.85);
+  backdrop-filter: blur(10px);
+  padding: 12px 24px;
+  border-radius: 50px;
+  box-shadow: 0 4px 20px var(--shadow-soft);
+  z-index: 100;
+  font-size: 0.95rem;
+  color: var(--text-light);
+  border: 1px solid rgba(255, 179, 198, 0.3);
+}
+
+.memory-counter span {
+  color: var(--pink-medium);
+  font-weight: bold;
+}
+
+/* ============================================
+   Room Container - Full Page
+   ============================================ */
+.room {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
+}
+
+/* ============================================
+   Clickable Objects
+   ============================================ */
+.clickable-object {
+  position: absolute;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  transition: filter 0.3s ease;
+  z-index: 10;
+}
+
+.clickable-object img {
+  width: 140px;
+  height: 140px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 15px var(--shadow-soft));
+  transition: all 0.3s ease;
+}
+
+/* Pulse animation for unopened items */
+.clickable-object:not(.discovered) img {
+  animation: gentlePulse 3s ease-in-out infinite;
+}
+
+@keyframes gentlePulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+    filter: drop-shadow(0 4px 15px var(--shadow-soft));
+  }
+
+  50% {
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 15px rgba(255, 143, 171, 0.3)) drop-shadow(0 4px 15px var(--shadow-soft));
+  }
+}
+
+/* Scale up smaller images */
+.clickable-object img[alt="The First Message"],
+.clickable-object img[alt="Our Favorite Photo"],
+.clickable-object img[alt="Our Inside Joke"] {
+  transform: scale(1.35);
+}
+
+/* Pulse animation for unopened smaller images */
+.clickable-object:not(.discovered) img[alt="The First Message"],
+.clickable-object:not(.discovered) img[alt="Our Favorite Photo"],
+.clickable-object:not(.discovered) img[alt="Our Inside Joke"] {
+  animation: gentlePulseLarge 3s ease-in-out infinite;
+}
+
+@keyframes gentlePulseLarge {
+
+  0%,
+  100% {
+    transform: scale(1.35);
+    filter: drop-shadow(0 4px 15px var(--shadow-soft));
+  }
+
+  50% {
+    transform: scale(1.42);
+    filter: drop-shadow(0 0 15px rgba(255, 143, 171, 0.3)) drop-shadow(0 4px 15px var(--shadow-soft));
+  }
+}
+
+.clickable-object:hover img {
+  filter:
+    drop-shadow(0 0 20px var(--pink-glow)) drop-shadow(0 4px 12px var(--shadow-medium));
+}
+
+.clickable-object.discovered img {
+  filter:
+    drop-shadow(0 0 15px rgba(255, 143, 171, 0.4)) drop-shadow(0 4px 8px var(--shadow-soft));
+}
+
+.clickable-object.discovered::after {
+  content: '✓';
+  position: absolute;
+  bottom: 5px;
+  right: 5px;
+  width: 28px;
+  height: 28px;
+  background: var(--pink-deep);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  box-shadow: 0 2px 8px var(--shadow-medium);
+}
+
+.discovered-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 180px;
+  height: 180px;
+  background: radial-gradient(circle, var(--pink-glow) 0%, transparent 70%);
+  animation: pulse 3s ease-in-out infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  50% {
+    opacity: 0.8;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+}
+
+/* ============================================
+   Memory Overlay & Polaroid Card
+   ============================================ */
+.memory-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(92, 74, 74, 0.4);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.polaroid-card {
+  position: relative;
+  width: 320px;
+  min-height: 420px;
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+
+.polaroid-inner {
+  background: #2d2228;
+  border-radius: 4px;
+  padding: 20px 20px 30px 20px;
+  box-shadow:
+    0 15px 50px rgba(0, 0, 0, 0.5),
+    0 5px 15px rgba(0, 0, 0, 0.3);
+  transform: rotate(-2deg);
+  border: 1px solid rgba(255, 179, 198, 0.2);
+}
+
+.polaroid-image-container {
+  width: 100%;
+  height: 200px;
+  background: linear-gradient(135deg, #1a1215 0%, #3d2a3f 100%);
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.polaroid-image {
+  max-width: 120px;
+  max-height: 120px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 12px var(--shadow-medium));
+}
+
+.polaroid-content {
+  text-align: center;
+  padding: 10px 0;
+}
+
+.polaroid-title {
+  font-size: 1.4rem;
+  color: var(--text-light);
+  margin-bottom: 8px;
+  font-weight: normal;
+  letter-spacing: 0.5px;
+}
+
+.polaroid-caption {
+  font-size: 1rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.polaroid-back {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px dashed var(--pink-medium);
+}
+
+.polaroid-message {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  text-align: center;
+  font-style: italic;
+}
+
+.close-button {
+  position: absolute;
+  top: -15px;
+  right: -15px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #2d2228;
+  border: 2px solid var(--pink-medium);
+  color: var(--pink-medium);
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px var(--shadow-medium);
+  transition: all 0.2s ease;
+}
+
+.close-button:hover {
+  background: #3d2a3f;
+}
+
+/* ============================================
+   Final Reveal
+   ============================================ */
+.final-reveal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dark-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #2d1f2f 0%, #1a1215 100%);
+  z-index: 1;
+}
+
+.heart-rain {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.rain-heart {
+  position: absolute;
+  top: 0;
+  color: var(--pink-medium);
+  text-shadow: 0 0 10px var(--pink-glow);
+}
+
+.final-message-container {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  padding: 40px;
+}
+
+.final-message-line {
+  font-size: 1.6rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 20px;
+  line-height: 1.6;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+  letter-spacing: 1px;
+}
+
+.final-message-love {
+  font-size: 2.5rem;
+  color: var(--pink-medium);
+  margin-top: 40px;
+  text-shadow:
+    0 0 30px var(--pink-glow),
+    0 2px 20px rgba(0, 0, 0, 0.5);
+  letter-spacing: 2px;
+}
+
+/* ============================================
+   App Title
+   ============================================ */
+.app-title {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.8rem;
+  color: var(--pink-medium);
+  text-shadow: 0 2px 20px var(--pink-glow);
+  z-index: 100;
+  letter-spacing: 3px;
+  font-weight: 600;
+}
+
+/* ============================================
+   Responsive Design
+   ============================================ */
+@media (max-width: 768px) {
+  .clickable-object img {
+    width: 100px;
+    height: 100px;
+  }
+
+  .polaroid-card {
+    width: 280px;
+    min-height: 380px;
+  }
+
+  .polaroid-image-container {
+    height: 160px;
+  }
+
+  .polaroid-title {
+    font-size: 1.2rem;
+  }
+
+  .memory-counter {
+    padding: 10px 18px;
+    font-size: 0.85rem;
+  }
+
+  .app-title {
+    font-size: 1.2rem;
+  }
+
+  .final-message-line {
+    font-size: 1.2rem;
+  }
+
+  .final-message-love {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .clickable-object img {
+    width: 80px;
+    height: 80px;
+  }
+
+  .polaroid-card {
+    width: 260px;
+  }
+
+  .app-title {
+    font-size: 1rem;
+  }
+}
+
+/* ============================================
+   Hint Text
+   ============================================ */
+.hint-text {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1rem;
+  color: var(--text-muted);
+  opacity: 0.8;
+  z-index: 50;
+  text-align: center;
+}
+
+/* Fullscreen modal image overlay */
+.fullscreen-image-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(10, 5, 20, 0.96);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  cursor: zoom-out;
+}
+
+.fullscreen-image {
+  max-width: 90vw;
+  max-height: 90vh;
+  border-radius: 12px;
+  box-shadow: 0 8px 40px 0 rgba(0, 0, 0, 0.7);
+  background: #222;
+  cursor: auto;
+}
